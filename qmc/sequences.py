@@ -81,4 +81,3 @@ def halton(n_points, bases):
         points.append(point)
 
     return points
-

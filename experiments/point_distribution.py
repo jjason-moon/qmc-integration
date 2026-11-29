@@ -51,4 +51,3 @@ def run(output_dir, n_points=256, seed=20261129):
         plt.close(fig)
 
     return figure_path, table_path
-

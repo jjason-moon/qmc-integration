@@ -22,4 +22,3 @@ Halton quasi-Monte Carlo, and random-shift Halton integration.
   relevant numerical or workflow changes.
 - Use small commits. Do not rewrite Git history or change repository visibility
   without a user request.
-

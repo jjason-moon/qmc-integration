@@ -10,4 +10,3 @@ contributes after reading its relevant sections. The final 30-minute whiteboard
 presentation should explain both the algorithms and the actual experiments.
 
 No final report or convergence results have been written yet.
-

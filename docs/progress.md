@@ -12,6 +12,9 @@
 - RUNME.py generated the vector PDF and the 512-row coordinate table using
   N=256 points per method and seed 20261129. The figure was visually checked.
 - The original teaching example remains byte-for-byte unchanged.
+- Fresh-clone verification passed with the installed pinned dependencies; the
+  regenerated PDF and CSV were byte-for-byte identical, and Git remained clean.
+- Initial Git snapshot: `3def7ff`.
 - GitHub account access is confirmed; connecting the new repository requires
   its creation and URL because the current connection cannot create a repository.
 
@@ -21,4 +24,3 @@
 2. Explain the conversion from point rows to function values and their average.
 3. Implement the first MC convergence experiment and verify its analytic RMSE.
 4. Add deterministic Halton to the same experiment with clear error labels.
-

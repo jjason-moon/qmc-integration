@@ -1,7 +1,9 @@
 # Quasi-Monte Carlo Integration
 
-**Author:** Junjun Sun  
-**Course:** Scientific Computing, MATH-GA 2043  
+**Author:** Junjun Sun
+
+**Course:** Scientific Computing, MATH-GA 2043
+
 **Status:** Stage 1 - Halton point generation and validation.
 
 This project compares ordinary Monte Carlo (MC) integration with deterministic
@@ -95,4 +97,3 @@ git push -u origin HEAD
 Review `git status` and `git diff` before committing. Keep seeds, parameters,
 error definitions, and actual conclusions in the progress log. Before final
 submission, test the reproduction commands from a fresh clone.
-
