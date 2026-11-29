@@ -14,9 +14,10 @@
 - The original teaching example remains byte-for-byte unchanged.
 - Fresh-clone verification passed with the installed pinned dependencies; the
   regenerated PDF and CSV were byte-for-byte identical, and Git remained clean.
-- Initial Git snapshot: `3def7ff`.
-- GitHub account access is confirmed; connecting the new repository requires
-  its creation and URL because the current connection cannot create a repository.
+- Public repository: https://github.com/jjason-moon/qmc-integration.
+- The initialization and validation snapshots are recorded in order on GitHub
+  as `3f16ad1` and `b0ea6de`. Original local setup commits are retained on the
+  `setup-local-history` branch; ongoing development uses the remote-backed `main`.
 
 ## Next work session
 

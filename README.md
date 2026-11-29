@@ -6,6 +6,8 @@
 
 **Status:** Stage 1 - Halton point generation and validation.
 
+**Repository:** [jjason-moon/qmc-integration](https://github.com/jjason-moon/qmc-integration)
+
 This project compares ordinary Monte Carlo (MC) integration with deterministic
 Halton quasi-Monte Carlo (QMC), with a limited extension to random-shift QMC.
 The planned study varies sample size and dimension and includes smooth and
@@ -28,9 +30,11 @@ The initial setup was checked with Python 3.12.14, NumPy 2.3.5,
 SciPy 1.17.0, and Matplotlib 3.10.8. The initial verification environment is
 Linux; use Python 3.12 on macOS for the closest match.
 
-From the repository's top-level directory:
+To create a new checkout and environment:
 
 ```bash
+git clone https://github.com/jjason-moon/qmc-integration.git
+cd qmc-integration
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
