@@ -13,12 +13,12 @@ The full workflow was tested on Linux with Python 3.12.16, NumPy 2.3.5,
 SciPy 1.17.0 and Matplotlib 3.10.8. Use Python 3.12 for the closest match.
 All input data are generated locally. The code needs no external data files.
 
-From a terminal on macOS or Linux, clone the experiment branch into a new
-directory. If you already have this branch checked out, start at the virtual
+From a terminal on macOS or Linux, clone the repository into a new directory.
+If you already have the current main branch checked out, start at the virtual
 environment step in the repository root.
 
 ```bash
-git clone --branch experiment/reproduce-all https://github.com/jjason-moon/qmc-integration.git qmc-integration-check
+git clone https://github.com/jjason-moon/qmc-integration.git qmc-integration-check
 cd qmc-integration-check
 python3 -m venv .venv
 source .venv/bin/activate
@@ -68,9 +68,11 @@ absolute standard errors in the units of the integral.
 
 - [qmc/](qmc/) contains the radical inverse, prime bases, Halton sequence,
   integrands, integration rule, random shifts and error calculations.
-- [experiments/](experiments/) contains the individual studies. For a short
-  example, run `python -m experiments.randomized_qmc --demo`. To redraw
-  the dimension plot from its CSV, run `python -m experiments.plot_dimensions`.
+- [experiments/](experiments/) contains the individual studies. Run
+  `python -m experiments.smooth_convergence` to reproduce the N = 256 row
+  of `smooth_2d.csv` step by step. Run `python -m experiments.randomized_qmc --demo`
+  for the shifted version at the same group size. To redraw the dimension
+  plot from its CSV, run `python -m experiments.plot_dimensions`.
 - [tests/](tests/) checks the implementation against hand calculations and
   SciPy's unscrambled Halton sequence. The experiments use the project's
   own generator and include index zero.

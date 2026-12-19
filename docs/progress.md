@@ -59,6 +59,15 @@ establishes an asymptotic rate or a permanent advantage.
 - The randomized summary was independently recomputed from all 660 pairs
   of replicate estimates. The cost, means and SEs agreed in every row.
 
+## Reconciling the standalone scripts
+
+The original experiments are preserved on `backup/local-experiments`. Running
+those scripts and the combined workflow with the same dependencies produced
+seven identical CSVs and seven identical PDFs. The combined workflow uses
+the corrected log-log dimension figure. The earlier linear-axis version
+is omitted. The standalone N = 256 example remains available through
+`python -m experiments.smooth_convergence`.
+
 ## Remaining work
 
 Choose figures for the presentation and report, explain the error measures
