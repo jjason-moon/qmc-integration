@@ -9,4 +9,7 @@ Use references.bib as the starting bibliography. Record what each source
 contributes after reading its relevant sections. The final 30-minute whiteboard
 presentation should explain both the algorithms and the actual experiments.
 
-No final report or convergence results have been written yet.
+The experiments are complete. See [the results index](../results/README.md)
+and [numerical observations](../docs/progress.md) for the available figures
+and numbers. The final report is still in preparation. Check that the link
+on its first page opens the revision containing the full RUNME.py workflow.

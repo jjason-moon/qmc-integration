@@ -1,103 +1,78 @@
-# Quasi-Monte Carlo Integration
+# Monte Carlo versus Halton Quasi-Monte Carlo Integration
 
-**Author:** Junjun Sun
+Junjun Sun · Scientific Computing, MATH-GA 2043
 
-**Course:** Scientific Computing, MATH-GA 2043
+How much does the placement of sample points matter for numerical integration?
+This project compares independent uniform points, deterministic Halton points
+and randomly shifted Halton points on the unit cube. The experiments vary the
+sample size, dimension and integrand. Both test integrals have exact answers.
 
-**Status:** Stage 1 - Halton point generation and validation.
+## Reproduce the experiments
 
-**Repository:** [jjason-moon/qmc-integration](https://github.com/jjason-moon/qmc-integration)
+The full workflow was tested on Linux with Python 3.12.16, NumPy 2.3.5,
+SciPy 1.17.0 and Matplotlib 3.10.8. Use Python 3.12 for the closest match.
+All input data are generated locally. The code needs no external data files.
 
-This project compares ordinary Monte Carlo (MC) integration with deterministic
-Halton quasi-Monte Carlo (QMC), with a limited extension to random-shift QMC.
-The planned study varies sample size and dimension and includes smooth and
-nonsmooth test functions with known integrals.
-
-## What works now
-
-- A self-implemented radical-inverse function and Halton point generator.
-- Automatic generation of the first `d` prime bases.
-- Hand-calculated examples and comparisons with SciPy's unscrambled Halton
-  generator, including dimensions used by the planned experiments.
-- A reproducible first figure comparing 2D MC and Halton point distributions.
-
-Convergence experiments, random-shift integration, and the final report are
-planned work. See [the plan](docs/plan.md) and [progress log](docs/progress.md).
-
-## Setup
-
-The initial setup was checked with Python 3.12.14, NumPy 2.3.5,
-SciPy 1.17.0, and Matplotlib 3.10.8. The initial verification environment is
-Linux; use Python 3.12 on macOS for the closest match.
-
-To create a new checkout and environment:
+From a terminal on macOS or Linux, clone the experiment branch into a new
+directory. If you already have this branch checked out, start at the virtual
+environment step in the repository root.
 
 ```bash
-git clone https://github.com/jjason-moon/qmc-integration.git
-cd qmc-integration
+git clone --branch experiment/reproduce-all https://github.com/jjason-moon/qmc-integration.git qmc-integration-check
+cd qmc-integration-check
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-```
-
-## Reproduce the current results
-
-```bash
 python -m unittest discover -s tests -v
 python RUNME.py
 ```
 
-`RUNME.py` currently generates:
+The last command writes **7 vector PDFs and 10 CSVs** to [results/](results/README.md)
+and prints their names. A full run took about 10 seconds on the test machine.
+No plot windows open. A rerun replaces files with the same names and leaves
+unrelated files alone. Generated outputs are ignored by Git.
 
-| Output | Contents |
-| --- | --- |
-| `results/fig01_point_distribution.pdf` | Vector figure: 256 MC and 256 Halton points in 2D |
-| `results/fig01_points.csv` | The exact plotted coordinates and method labels |
+The default seed is `20261129`. To write an independent copy, use
+`python RUNME.py --output-dir results/check`. The optional `--n-points` flag
+sets the size of the opening scatter plot only. The `--seed` flag changes
+the random inputs throughout the experiments. Use the defaults for the
+reported results.
 
-The default seed is `20261129`. The default run is a small point-generation
-demonstration and is intended to complete in a few seconds after dependencies
-are installed. It saves files without opening a plotting window.
+## Reading the figures
 
-Optional parameters:
+| Question | PDF in results/ | Quantity |
+| --- | --- | --- |
+| How do the point sets fill the square? | `fig01_point_distribution.pdf` | 256 points per method |
+| How fast does the error fall in 2D? | `smooth_2d.pdf` | Relative error against sample size |
+| What changes with dimension? | `smooth_dimensions_loglog.pdf` | Same axes and fit range for 2, 5, 10 and 20 dimensions |
+| What can go wrong with large prime bases? | `halton_projections.pdf` | Two projections of the first 32 points |
+| How does a kink affect the observed errors? | `nonsmooth_convergence.pdf` | Two functions evaluated on identical inputs |
+| What varies across independent shifts? | `rqmc_replicates.pdf` | 30 estimates per method at 256 points each |
+| How precise is the final average? | `rqmc_comparison.pdf` | Estimated standard error at equal cost in 2D and 10D |
 
-```bash
-python RUNME.py --n-points 128 --seed 20261129 --output-dir results
-```
+**Convergence figures.** Each estimate uses N points. The MC curve reports the
+root mean square of the 30 individual errors divided by the absolute exact
+integral. For deterministic Halton the same metric reduces to absolute
+relative error. The MC theory curve uses the analytic variance. All slopes
+use the eleven powers of two from 32 through 32,768. The two additional
+20D sizes appear in a separate table.
 
-These outputs are generated locally and excluded from Git. All data in the
-current stage are generated by the code; no external dataset is needed.
+**Randomized comparison.** Each method gets 30N function evaluations. Here
+the 30 estimates are averaged. The standard error is their sample standard
+deviation divided by the square root of 30. For MC, the mean equals the mean
+of all 30N independent values. For shifted Halton, each group shares one
+random shift vector, and the 30 shifts are independent. The figure uses
+absolute standard errors in the units of the integral.
 
-## Structure
+## Code and checks
 
-| Path | Purpose |
-| --- | --- |
-| `qmc/sequences.py` | Core radical-inverse, prime-base, and Halton algorithms |
-| `experiments/point_distribution.py` | Current 2D visualization experiment |
-| `tests/test_sequences.py` | Numerical correctness checks |
-| `examples/halton_step1.py` | Original standalone teaching example |
-| `docs/` | Experiment plan and progress notes |
-| `report/` | Report notes and bibliography |
-| `results/` | Regenerated figures and numeric outputs |
-| `RUNME.py` | Single entry point for all implemented output generation |
-
-## Development workflow
-
-Create a focused branch when starting a substantial experiment:
-
-```bash
-git switch -c experiment/mc-convergence
-```
-
-After implementing and checking a coherent change:
-
-```bash
-python -m unittest discover -s tests -v
-python RUNME.py
-git add qmc experiments tests docs report README.md RUNME.py requirements.txt
-git commit -m "Describe the completed change"
-git push -u origin HEAD
-```
-
-Review `git status` and `git diff` before committing. Keep seeds, parameters,
-error definitions, and actual conclusions in the progress log. Before final
-submission, test the reproduction commands from a fresh clone.
+- [qmc/](qmc/) contains the radical inverse, prime bases, Halton sequence,
+  integrands, integration rule, random shifts and error calculations.
+- [experiments/](experiments/) contains the individual studies. For a short
+  example, run `python -m experiments.randomized_qmc --demo`. To redraw
+  the dimension plot from its CSV, run `python -m experiments.plot_dimensions`.
+- [tests/](tests/) checks the implementation against hand calculations and
+  SciPy's unscrambled Halton sequence. The experiments use the project's
+  own generator and include index zero.
+- [Experiment design](docs/plan.md), [observations](docs/progress.md) and
+  [output index](results/README.md) document the numerical choices and results.

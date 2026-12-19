@@ -17,13 +17,16 @@
 | 3: nonsmooth example | g(x,y)=abs(x+y-1), d=2; same N range | Relative error curves; exact integral 1/3 |
 | 4: randomized extension | Smooth f_d at d=2,10; R=30 independent shifts | SE of the replicate mean, compared with MC at equal total cost RN |
 
-Stages 2-4 are not implemented yet. Add one stage at a time after explaining
-its algorithm and checking its output.
+All four stages run from RUNME.py. The dimension study also examines the first
+32 points projected onto coordinates (1, 2) and (19, 20). The 20D follow-up
+uses N = 65,536 and 131,072. These sizes are excluded from the fitted slopes.
+For the kink example, compare signed half-sample errors and the nearby
+prefixes N = 254 through 258 to investigate the dip at N = 256.
 
 ## Quantities and replication
 
 In deterministic-QMC comparisons, report Halton's absolute relative error
-`abs(estimate-I)/I`. For MC use R=30 independent N-point estimates to compute
+`abs(estimate-I)/I`. For MC use 30 independent N-point estimates to compute
 `sqrt(mean((estimate_r-I)**2))/I`. Those repetitions evaluate the N-point MC
 estimator; they are not averaged into a different estimator for this plot.
 
@@ -32,6 +35,12 @@ vector for its entire N-point Halton set. Shifts are independent across
 replicates. The final estimate is the mean of R replicate estimates J_r, with
 estimated SE `std(J, ddof=1)/sqrt(R)`. MC uses the same total RN function
 evaluations, and can be organized into R independent N-point groups as well.
+
+The default seed is 20261129. The MC generator restarts for each (d, N),
+so different rows can share draws. Within a row, independent MC groups use
+successive draws from the same stream. The 2D integrands use identical
+points. Random shifts use a separate generator initialized with [seed, d, N].
+Halton point sets are nested prefixes. Fits summarize the tested grid.
 
 ## Analytic MC checks from the theory lesson
 
